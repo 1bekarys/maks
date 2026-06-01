@@ -2,13 +2,10 @@ import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
-import { TopBar } from '@/components/top-bar'
-import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { Breadcrumbs } from '@/components/breadcrumbs'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { AddToCartButton } from '@/components/product-add-to-cart'
 import { ProductImageGallery } from '@/components/product-image-gallery'
 import {
   getProductByCategoryAndSlug,
@@ -58,7 +55,7 @@ export async function generateMetadata({
   }
 }
 
-// Product Specs Component
+// Product Specs Component - Minimalist style for target design
 function ProductSpecsTable({ specs }: { specs: Record<string, any> }) {
   if (!specs || Object.keys(specs).length === 0) return null
 
@@ -87,19 +84,17 @@ function ProductSpecsTable({ specs }: { specs: Record<string, any> }) {
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm border-collapse">
-        <tbody>
-          {Object.entries(specs).map(([key, value]) => (
-            <tr key={key} className="border-b border-border">
-              <td className="py-3 px-3 font-medium text-muted-foreground bg-secondary w-1/3">
-                {specLabels[key] || key}
-              </td>
-              <td className="py-3 px-3 text-foreground">{formatValue(value, key)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="space-y-2">
+      {Object.entries(specs).map(([key, value]) => (
+        <div key={key} className="flex justify-between items-center py-2 border-b border-gray-200">
+          <span className="text-sm font-medium text-muted-foreground">
+            {specLabels[key] || key}
+          </span>
+          <span className="text-sm text-foreground font-medium">
+            {formatValue(value, key)}
+          </span>
+        </div>
+      ))}
     </div>
   )
 }
@@ -117,9 +112,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <main>
-      <TopBar />
-      <Navbar />
-
       {/* Product Header Section */}
       <div className="bg-background py-8 md:py-12">
         <div className="mx-auto w-[90%] max-w-[1200px]">
@@ -145,137 +137,55 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
             {/* Right: Product Info */}
             <div className="space-y-6">
-              {/* Title and Badge */}
-              <div className="space-y-2">
-                <div className="flex items-start gap-3">
-                  <h1 className="text-2xl md:text-3xl font-bold text-foreground flex-1">
-                    {product.name}
-                  </h1>
-                  {product.badge && (
-                    <span
-                      className={`inline-block px-3 py-1 rounded text-xs font-semibold text-white whitespace-nowrap flex-shrink-0 ${
-                        product.badge === 'new' ? 'bg-blue-600' : 'bg-red-600'
-                      }`}
-                    >
-                      {product.badge === 'new' ? 'Новинка' : 'Хит'}
-                    </span>
-                  )}
-                </div>
-                {product.country && (
-                  <p className="text-sm text-muted-foreground">Производство: {product.country}</p>
-                )}
+              {/* Title */}
+              <h1 className="text-2xl md:text-3xl font-bold text-foreground">
+                {product.name}
+              </h1>
+
+              {/* Stock Status Badge - Simplified */}
+              <div className="flex items-center gap-2">
+                <span className="inline-flex px-3 py-2 rounded text-sm font-semibold bg-green-50 text-green-700 border border-green-200">
+                  ✓ Под заказ
+                </span>
               </div>
 
-              {/* Price & Stock */}
-              <div className="bg-secondary rounded-lg p-4 border border-border space-y-4">
-                <div>
-                  <p className="text-sm text-muted-foreground mb-1">Цена</p>
-                  <p className="text-3xl font-bold text-foreground">
-                    {formatPrice(product.price || 0)}
-                  </p>
-                </div>
+              {/* Order Button */}
+              <Button className="w-full text-base font-semibold py-6 bg-blue-600 hover:bg-blue-700 text-white">
+                ЗАКАЗАТЬ
+              </Button>
 
-                {/* Stock Status */}
-                <div className="flex items-center gap-2 text-sm">
-                  <span
-                    className={`inline-block px-2 py-1 rounded font-medium ${
-                      product.inStock
-                        ? 'bg-green-100 text-green-800'
-                        : 'bg-orange-100 text-orange-800'
-                    }`}
-                  >
-                    {product.inStock ? '✓ В наличии' : '⏱ Под заказ'}
-                  </span>
-                </div>
-
-                {/* Add to Cart */}
-                <AddToCartButton product={product} />
-
-                {/* Contact Button */}
-                <Button variant="outline" className="w-full">
-                  Задать вопрос
-                </Button>
-              </div>
-
-              {/* Quick Specs */}
-              {product.characteristics && (
-                <div className="bg-secondary rounded-lg p-4 border border-border space-y-3">
-                  <h3 className="font-semibold text-foreground">Основные характеристики</h3>
-                  <div className="grid grid-cols-2 gap-2 text-sm">
-                    {product.maxPressure && (
-                      <div className="flex justify-between p-2 bg-background rounded">
-                        <span className="text-muted-foreground">Давление:</span>
-                        <span className="font-medium text-foreground">{product.maxPressure} кПа</span>
-                      </div>
-                    )}
-                    {product.performance && (
-                      <div className="flex justify-between p-2 bg-background rounded">
-                        <span className="text-muted-foreground">Производ.:</span>
-                        <span className="font-medium text-foreground">{product.performance} л/мин</span>
-                      </div>
-                    )}
-                    {product.power && (
-                      <div className="flex justify-between p-2 bg-background rounded">
-                        <span className="text-muted-foreground">Мощность:</span>
-                        <span className="font-medium text-foreground">{product.power} Вт</span>
-                      </div>
-                    )}
-                    {product.material && (
-                      <div className="flex justify-between p-2 bg-background rounded">
-                        <span className="text-muted-foreground">Материал:</span>
-                        <span className="font-medium text-foreground">{product.material}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
+              {/* Contact Button */}
+              <Button variant="outline" className="w-full text-base font-semibold py-6">
+                Задать вопрос
+              </Button>
             </div>
           </div>
+
+          {/* Description and Specs Tabs */}
+          {(product.description || product.characteristics) && (
+            <div className="mt-12 pt-8 border-t border-border">
+              <Tabs defaultValue="description" className="space-y-4">
+                <TabsList className="bg-secondary border border-border">
+                  {product.description && <TabsTrigger value="description">Описание</TabsTrigger>}
+                  {product.characteristics && <TabsTrigger value="characteristics">Характеристики</TabsTrigger>}
+                </TabsList>
+
+                {product.description && (
+                  <TabsContent value="description" className="text-foreground leading-relaxed max-h-96 overflow-y-auto">
+                    {product.description}
+                  </TabsContent>
+                )}
+
+                {product.characteristics && (
+                  <TabsContent value="characteristics" className="text-foreground leading-relaxed">
+                    <ProductSpecsTable specs={product.characteristics} />
+                  </TabsContent>
+                )}
+              </Tabs>
+            </div>
+          )}
         </div>
       </div>
-
-      {/* Description Section */}
-      <div className="bg-background border-t border-border py-8 md:py-12">
-        <div className="mx-auto w-[90%] max-w-[1200px]">
-          {product.description || product.detailedDescription || product.assembly ? (
-            <Tabs defaultValue="description" className="space-y-4">
-              <TabsList className="bg-secondary border border-border">
-                {product.description && <TabsTrigger value="description">Описание</TabsTrigger>}
-                {product.detailedDescription && <TabsTrigger value="details">Детали</TabsTrigger>}
-                {product.assembly && <TabsTrigger value="assembly">Комплектация</TabsTrigger>}
-              </TabsList>
-
-              {product.description && (
-                <TabsContent value="description" className="text-foreground whitespace-pre-wrap leading-relaxed">
-                  {product.description}
-                </TabsContent>
-              )}
-
-              {product.detailedDescription && (
-                <TabsContent value="details" className="text-foreground whitespace-pre-wrap leading-relaxed">
-                  {product.detailedDescription}
-                </TabsContent>
-              )}
-
-              {product.assembly && (
-                <TabsContent value="assembly" className="text-foreground whitespace-pre-wrap leading-relaxed">
-                  {product.assembly}
-                </TabsContent>
-              )}
-            </Tabs>
-          ) : null}
-        </div>
-      </div>
-
-      {/* Specifications Section */}
-      {product.characteristics && (
-        <div className="bg-background border-t border-border py-8 md:py-12">
-          <div className="mx-auto w-[90%] max-w-[1200px]">
-            <h2 className="text-2xl font-bold text-foreground mb-6">Полные характеристики</h2>
-            <ProductSpecsTable specs={product.characteristics} />
-          </div>
-        </div>
-      )}
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (

@@ -1,5 +1,3 @@
-import { TopBar } from "@/components/top-bar"
-import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { CategoryView } from "@/components/category-view"
 import { Breadcrumbs } from "@/components/breadcrumbs"
@@ -42,8 +40,6 @@ export default async function CategoryPage({
 
   return (
     <main>
-      <TopBar />
-      <Navbar />
       <div className="bg-background py-8 md:py-12">
         <div className="mx-auto w-[90%] max-w-[1200px]">
           <h1 className="text-3xl font-bold text-foreground mb-2">{category.name}</h1>

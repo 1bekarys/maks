@@ -3,8 +3,6 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Minus, Plus, X, Trash2, Printer, ArrowLeft } from "lucide-react"
-import { TopBar } from "@/components/top-bar"
-import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Breadcrumbs } from "@/components/breadcrumbs"
 import { useCart } from "@/lib/cart-context"
@@ -18,8 +16,6 @@ export default function CartPage() {
 
   return (
     <main>
-      <TopBar />
-      <Navbar />
       <div className="bg-background py-8 md:py-12 min-h-[60vh]">
         <div className="mx-auto w-[90%] max-w-[1200px]">
           <Breadcrumbs
