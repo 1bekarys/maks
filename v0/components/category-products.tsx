@@ -36,7 +36,7 @@ function ProductCard({ product, viewMode }: { product: Product; viewMode: "grid"
           <span
             className={`absolute top-3 left-3 z-10 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
               product.badge === "new"
-                ? "bg-green-500 text-[#ffffff]"
+                ? "bg-success text-success-foreground"
                 : "bg-accent text-[#ffffff]"
             }`}
           >
@@ -53,12 +53,12 @@ function ProductCard({ product, viewMode }: { product: Product; viewMode: "grid"
           />
         </Link>
         <div className="flex-1 min-w-0">
-          <Link href={productUrl} className="block hover:text-blue-600 transition-colors">
+          <Link href={productUrl} className="block hover:text-primary transition-colors">
             <h3 className="font-semibold text-foreground text-sm leading-snug mb-2">
               {product.name}
             </h3>
           </Link>
-          <p className={`text-xs font-medium mb-2 ${product.inStock ? "text-green-600" : "text-accent"}`}>
+          <p className={`text-xs font-medium mb-2 ${product.inStock ? "text-success" : "text-accent"}`}>
             {product.inStock ? "В наличии" : "Под заказ"}
           </p>
           {product.price && (
@@ -93,7 +93,7 @@ function ProductCard({ product, viewMode }: { product: Product; viewMode: "grid"
               disabled={itemInCart}
               className={`text-sm font-semibold py-2 px-4 rounded flex items-center gap-2 transition-all ${
                 itemInCart
-                  ? "bg-green-600 text-white cursor-not-allowed opacity-75"
+                  ? "bg-success text-success-foreground cursor-not-allowed opacity-75"
                   : "bg-primary text-primary-foreground hover:opacity-90 cursor-pointer"
               }`}>
               <ShoppingCart className="h-4 w-4" />
@@ -130,13 +130,13 @@ function ProductCard({ product, viewMode }: { product: Product; viewMode: "grid"
       </Link>
 
       <div className="p-4">
-        <Link href={productUrl} className="block hover:text-blue-600 transition-colors">
+        <Link href={productUrl} className="block hover:text-primary transition-colors">
           <h3 className="font-semibold text-foreground text-sm leading-snug mb-3 min-h-[40px]">
             {product.name}
           </h3>
         </Link>
 
-        <p className={`text-xs font-medium mb-2 ${product.inStock ? "text-green-600" : "text-accent"}`}>
+        <p className={`text-xs font-medium mb-2 ${product.inStock ? "text-success" : "text-accent"}`}>
           {product.inStock ? "В наличии" : "Под заказ"}
         </p>
 
@@ -172,7 +172,7 @@ function ProductCard({ product, viewMode }: { product: Product; viewMode: "grid"
               disabled={itemInCart}
               className={`flex-1 text-sm font-semibold py-2 px-3 rounded flex items-center justify-center gap-2 transition-all ${
                 itemInCart
-                  ? "bg-green-600 text-white cursor-not-allowed opacity-75"
+                  ? "bg-success text-success-foreground cursor-not-allowed opacity-75"
                   : "bg-primary text-primary-foreground hover:opacity-90 cursor-pointer"
               }`}>
               <ShoppingCart className="h-4 w-4" />

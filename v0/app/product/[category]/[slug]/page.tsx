@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import { Check } from 'lucide-react'
 import { Footer } from '@/components/footer'
 import { Breadcrumbs } from '@/components/breadcrumbs'
 import { Button } from '@/components/ui/button'
@@ -47,11 +48,11 @@ export async function generateMetadata({
   const categoryData = getCategoryBySlug(category)
 
   return {
-    title: `${product.name} — КОМПАМП`,
+    title: `${product.name} — Грандмакс`,
     description:
       product.description ||
-      `Buy ${product.name} from KOMPAMП. Price: ${formatPrice(product.price || 0)}.`,
-    keywords: [product.name, categoryData?.name || '', 'equipment'].filter(Boolean),
+      `Купить ${product.name} в Грандмакс. Цена: ${formatPrice(product.price || 0)}.`,
+    keywords: [product.name, categoryData?.name || '', 'насосное оборудование'].filter(Boolean),
   }
 }
 
@@ -84,13 +85,16 @@ function ProductSpecsTable({ specs }: { specs: Record<string, any> }) {
   }
 
   return (
-    <div className="space-y-2">
+    <div className="rounded-lg border border-border bg-card overflow-hidden">
       {Object.entries(specs).map(([key, value]) => (
-        <div key={key} className="flex justify-between items-center py-2 border-b border-gray-200">
+        <div
+          key={key}
+          className="flex justify-between items-center gap-4 px-5 py-3.5 border-b border-border last:border-b-0 even:bg-secondary/40"
+        >
           <span className="text-sm font-medium text-muted-foreground">
             {specLabels[key] || key}
           </span>
-          <span className="text-sm text-foreground font-medium">
+          <span className="text-sm text-foreground font-semibold text-right">
             {formatValue(value, key)}
           </span>
         </div>
@@ -136,28 +140,37 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
 
             {/* Right: Product Info */}
-            <div className="space-y-6">
-              {/* Title */}
-              <h1 className="text-2xl md:text-3xl font-bold text-foreground">
-                {product.name}
-              </h1>
+            <div className="flex flex-col">
+              <div className="rounded-lg border border-border bg-card p-6 md:p-8 flex flex-col gap-6">
+                {/* Title */}
+                <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight text-balance">
+                  {product.name}
+                </h1>
 
-              {/* Stock Status Badge - Simplified */}
-              <div className="flex items-center gap-2">
-                <span className="inline-flex px-3 py-2 rounded text-sm font-semibold bg-green-50 text-green-700 border border-green-200">
-                  ✓ Под заказ
-                </span>
+                {/* Stock Status Badge */}
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-semibold bg-success-muted text-success border border-success/30">
+                    <Check className="h-4 w-4" aria-hidden="true" />
+                    {product.inStock ? "В наличии" : "Под заказ"}
+                  </span>
+                </div>
+
+                {product.price ? (
+                  <p className="text-3xl font-bold text-foreground">
+                    {formatPrice(product.price)}
+                  </p>
+                ) : null}
+
+                {/* Actions */}
+                <div className="flex flex-col gap-3 pt-2">
+                  <Button className="w-full text-base font-semibold py-6 bg-primary text-primary-foreground hover:opacity-90">
+                    ЗАКАЗАТЬ
+                  </Button>
+                  <Button variant="outline" className="w-full text-base font-semibold py-6">
+                    Задать вопрос
+                  </Button>
+                </div>
               </div>
-
-              {/* Order Button */}
-              <Button className="w-full text-base font-semibold py-6 bg-blue-600 hover:bg-blue-700 text-white">
-                ЗАКАЗАТЬ
-              </Button>
-
-              {/* Contact Button */}
-              <Button variant="outline" className="w-full text-base font-semibold py-6">
-                Задать вопрос
-              </Button>
             </div>
           </div>
 
@@ -192,33 +205,33 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="bg-background border-t border-border py-8 md:py-12">
           <div className="mx-auto w-[90%] max-w-[1200px]">
             <h2 className="text-2xl font-bold text-foreground mb-6">Похожие товары</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {relatedProducts.map((relProduct) => (
                 <Link
                   key={relProduct.id}
                   href={`/product/${category}/${relProduct.id}`}
-                  className="bg-card border border-border rounded-lg overflow-hidden hover:shadow-md transition-shadow"
+                  className="group bg-card border border-border rounded-lg overflow-hidden hover:shadow-lg transition-shadow flex flex-col"
                 >
                   <div className="relative bg-secondary aspect-square">
                     <Image
                       src={relProduct.image}
                       alt={relProduct.name}
                       fill
-                      className="object-contain p-4 hover:scale-105 transition-transform"
+                      className="object-contain p-5 group-hover:scale-105 transition-transform duration-300"
                       sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                     />
                   </div>
-                  <div className="p-3">
-                    <h4 className="font-semibold text-foreground text-sm line-clamp-2 mb-2">
+                  <div className="p-4 flex flex-col flex-1">
+                    <h4 className="font-semibold text-foreground text-sm leading-snug line-clamp-2 mb-3 min-h-[40px] group-hover:text-primary transition-colors">
                       {relProduct.name}
                     </h4>
-                    <div className="flex items-center justify-between">
-                      <p className="font-bold text-primary">{formatPrice(relProduct.price || 0)}</p>
+                    <div className="mt-auto flex items-center justify-between gap-2">
+                      <p className="font-bold text-foreground">{formatPrice(relProduct.price || 0)}</p>
                       <span
                         className={`text-xs font-medium px-2 py-1 rounded ${
                           relProduct.inStock
-                            ? 'bg-green-100 text-green-800'
-                            : 'bg-orange-100 text-orange-800'
+                            ? 'bg-success-muted text-success'
+                            : 'bg-accent/15 text-accent-foreground'
                         }`}
                       >
                         {relProduct.inStock ? 'В наличии' : 'На заказ'}

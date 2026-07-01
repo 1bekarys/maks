@@ -78,8 +78,8 @@ function ProductCard({ product }: { product: Product }) {
         <span
           className={`absolute top-3 left-3 z-10 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded ${
             product.badge === "new"
-              ? "bg-green-500 text-[#ffffff]"
-              : "bg-[#c8a96e] text-[#ffffff]"
+              ? "bg-success text-success-foreground"
+              : "bg-accent text-primary-foreground"
           }`}
         >
           {product.badge === "new" ? "Новинка" : "Хит"}
@@ -103,7 +103,7 @@ function ProductCard({ product }: { product: Product }) {
 
         {product.inStock ? (
           <>
-            <p className="text-green-600 text-xs font-medium mb-2">В наличии</p>
+            <p className="text-success text-xs font-medium mb-2">В наличии</p>
             <p className="text-xl font-bold text-[#1f2d3d] mb-4">
               {product.price ? formatPrice(product.price) : ""}
             </p>
@@ -136,8 +136,8 @@ function ProductCard({ product }: { product: Product }) {
                 disabled={itemInCart}
                 className={`flex-1 text-sm font-semibold py-2.5 px-4 rounded flex items-center justify-center gap-2 transition-all ${
                   itemInCart
-                    ? "bg-green-600 text-[#ffffff] cursor-not-allowed opacity-75"
-                    : "bg-[#1e4f8a] text-[#ffffff] hover:opacity-90 cursor-pointer"
+                    ? "bg-success text-success-foreground cursor-not-allowed opacity-75"
+                    : "bg-primary text-primary-foreground hover:opacity-90 cursor-pointer"
                 }`}>
                 <ShoppingCart className="h-4 w-4" />
                 {itemInCart ? "В корзине" : "В корзину"}
